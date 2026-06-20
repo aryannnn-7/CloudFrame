@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudFrame | Serverless Image Processing</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CloudFrame</h1>
+            <p class="subtitle">Serverless Image Upload & Processing</p>
+        </header>
+
+        <main>
+            <div class="upload-card">
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drag & drop image here or <span>browse</span></p>
+                        <p class="file-info">JPG, PNG, WEBP (Max 10MB)</p>
+                    </div>
+                    <input type="file" id="imageInput" accept=".jpg,.jpeg,.png,.webp" hidden>
+                </div>
+
+                <div class="controls">
+                    <button id="uploadBtn" disabled>Upload & Process</button>
+                    <div id="statusBar" class="status-bar idle">
+                        Select an image to get started.
+                    </div>
+                </div>
+            </div>
+
+            <section id="resultsSection" class="results-section hidden">
+                <h2>Processed Results</h2>
+                <div class="results-grid">
+                    <div class="preview-panel">
+                        <img id="processedPreview" src="" alt="Processed Preview">
+                    </div>
+                    <div class="links-panel">
+                        <div class="link-item">
+                            <span class="label">Resized (800px):</span>
+                            <a id="resizedLink" href="#" target="_blank">View WebP</a>
+                        </div>
+                        <div class="link-item">
+                            <span class="label">Thumbnail (200px):</span>
+                            <a id="thumbnailLink" href="#" target="_blank">View WebP</a>
+                        </div>
+                        <div class="link-item metadata">
+                            <span class="label">Metadata:</span>
+                            <pre id="metadataDisplay"></pre>
+                        </div>
+                    </div>
+                </div>
+                <button id="resetBtn" class="secondary-btn">Upload Another</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>CloudFrame Academic Prototype v1.0</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

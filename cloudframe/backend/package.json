@@ -1,0 +1,12 @@
+{
+  "name": "cloudframe-backend",
+  "version": "1.0.0",
+  "description": "CloudFrame Backend Lambda functions",
+  "main": "index.js",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1016.0",
+    "@aws-sdk/s3-request-presigner": "^3.1016.0",
+    "archiver": "^7.0.1",
+    "sharp": "^0.33.5"
+  }
+}
